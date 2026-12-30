@@ -1,0 +1,96 @@
+{
+  "dataset": {
+    "total_rows": 73084,
+    "train_rows": 58494,
+    "test_rows": 14590,
+    "num_episodes": 800,
+    "matchup_counts": {
+      "eps_vs_eps": 276,
+      "rand_vs_greedy": 205,
+      "rand_vs_rand": 193,
+      "greedy_vs_greedy": 126
+    },
+    "outcome_mean": 0.0
+  },
+  "best_model": "HistGBR",
+  "models": {
+    "Ridge": {
+      "mae": 0.83049,
+      "rmse": 0.89809,
+      "r2": 0.10005,
+      "sign_accuracy": 0.61303,
+      "infer_ms_per_1k": 0.0694,
+      "train_time_s": 0.02
+    },
+    "RandomForest": {
+      "mae": 0.81111,
+      "rmse": 0.90496,
+      "r2": 0.08623,
+      "sign_accuracy": 0.62313,
+      "infer_ms_per_1k": 2.6265,
+      "train_time_s": 0.992
+    },
+    "HistGBR": {
+      "mae": 0.81035,
+      "rmse": 0.89309,
+      "r2": 0.11004,
+      "sign_accuracy": 0.62489,
+      "infer_ms_per_1k": 1.9071,
+      "train_time_s": 1.646
+    },
+    "MLP": {
+      "mae": 0.80968,
+      "rmse": 0.91545,
+      "r2": 0.06492,
+      "sign_accuracy": 0.62053,
+      "infer_ms_per_1k": 0.2869,
+      "train_time_s": 6.23
+    }
+  },
+  "ridge_standardized_weights": {
+    "height_diff_norm": 0.18727,
+    "to_move_is_me": 0.14242,
+    "cap_diff_norm": 0.1212,
+    "opp_caps_norm": -0.0852,
+    "my_caps_norm": 0.08337,
+    "brick_diff_norm": 0.08254,
+    "top_row_balance": -0.05331,
+    "my_max_height_norm": 0.03634,
+    "opp_max_height_norm": -0.0349,
+    "my_reserve_norm": -0.01996,
+    "opp_cap_win_threat": 0.01987,
+    "opp_reserve_norm": 0.0198,
+    "my_cap_win_threat": -0.01881,
+    "my_onboard_cap_avg_h": 0.00529,
+    "opp_onboard_cap_avg_h": -0.00466,
+    "my_dist_to_free_cap_norm": 0.0039,
+    "free_caps_norm": 0.00124,
+    "legal_slots_norm": -0.0009,
+    "ply_progress": -0.00075,
+    "free_cap_hits_norm": 0.00063,
+    "high_slots_norm": -0.00018
+  },
+  "feature_names": [
+    "height_diff_norm",
+    "my_max_height_norm",
+    "opp_max_height_norm",
+    "top_row_balance",
+    "cap_diff_norm",
+    "my_caps_norm",
+    "opp_caps_norm",
+    "free_caps_norm",
+    "my_reserve_norm",
+    "opp_reserve_norm",
+    "my_onboard_cap_avg_h",
+    "opp_onboard_cap_avg_h",
+    "brick_diff_norm",
+    "legal_slots_norm",
+    "free_cap_hits_norm",
+    "my_dist_to_free_cap_norm",
+    "high_slots_norm",
+    "to_move_is_me",
+    "ply_progress",
+    "my_cap_win_threat",
+    "opp_cap_win_threat"
+  ]
+}
