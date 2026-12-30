@@ -1,0 +1,3 @@
+ruleset,games,first_player_win_pct,draw_pct,all_caps_end_pct,avg_plies
+"Original (Random Caps, No Tie-Break)",100,54.0,16.0,3.0,84.3
+"Proposed (Symmetric Caps, Tie-Break)",100,52.0,0.0,20.0,85.4

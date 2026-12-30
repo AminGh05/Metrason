@@ -1,0 +1,5 @@
+case,optimal_value,minimax_nodes,minimax_ms,ab_nodes,ab_pruned,ab_ms,ab_reduction_pct,ab_ordered_nodes,ab_ordered_ms,ab_ordered_reduction_pct
+TicTacToe (6 empty),0.0,1053,1.517,318,128,0.464,69.8,318,0.464,69.8
+"Metrason N=3 (empty, 6 slots)",1.0,48,0.616,36,6,0.382,25.0,34,0.417,29.17
+Metrason N=3 (1 placed),1.0,14,0.146,14,0,0.143,0.0,13,0.151,7.14
+Metrason N=4 (3 placed),1.0,64,0.717,52,8,0.588,18.75,27,0.354,57.81

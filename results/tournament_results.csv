@@ -1,0 +1,9 @@
+matchup,games,a_wins,b_wins,draws,a_win_rate_pct,draw_rate_pct,a_3cap_win_pct,avg_height_margin_a,avg_plies,a_avg_ms_per_move,a_avg_nodes
+Greedy vs Random,20,13,7,0,65.0,0.0,7.7,0.15,80.5,0.3,0.0
+"AB(d2, Heuristic) vs Random",20,15,5,0,75.0,0.0,26.7,0.5,89.2,1.58,23.3
+"AB(d2, Heuristic) vs Greedy",20,20,0,0,100.0,0.0,30.0,0.95,85.0,1.71,25.2
+"AB(d2, ML-Ridge) vs Random",20,18,2,0,90.0,0.0,11.1,0.6,84.4,2.55,29.1
+"AB(d2, ML-Ridge) vs Greedy",20,20,0,0,100.0,0.0,10.0,0.95,77.5,2.16,23.7
+"AB(d2, Heuristic) vs AB(d2, ML-Ridge)",16,4,12,0,25.0,0.0,0.0,-0.5,81.2,1.51,22.6
+"AB(d2, ML-MLP) vs Greedy",16,14,2,0,87.5,0.0,28.6,0.81,84.1,4.59,24.6
+"AB(d2, Heuristic) vs AB(d2, ML-MLP)",12,4,8,0,33.3,0.0,0.0,-0.42,85.2,1.5,22.0
