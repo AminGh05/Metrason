@@ -60,6 +60,7 @@ class MetrasonGUI:
         self.ai_agents: dict[Player, object] = {}
         self.human_players: set[Player] = {Player.ORANGE}
         self._busy = False
+        self._game_id = 0
         self._auto_ai_job: Optional[str] = None
         self._slot_hitboxes: list[tuple[float, float, float, float, int, int]] = []
         self._cap_hitboxes: list[tuple[float, float, float, float, int, int]] = []
@@ -205,6 +206,7 @@ class MetrasonGUI:
         if self._auto_ai_job is not None:
             self.root.after_cancel(self._auto_ai_job)
             self._auto_ai_job = None
+        self._game_id += 1
         self._busy = False
         self.deploy_cap_var.set(False)
 
@@ -275,7 +277,13 @@ class MetrasonGUI:
                     self._apply_action(act, 0.0, {})
                     return
 
-    def _apply_action(self, action: Action, elapsed_ms: float, stats: dict) -> None:
+    def _apply_action(
+        self,
+        action: Action,
+        elapsed_ms: float,
+        stats: dict,
+        schedule_next_ai: bool = True,
+    ) -> None:
         assert self.env is not None and self.game is not None
         actor = self.env.current_player()
         self.state, done, _ = self.env.step(action, decision_time_ms=elapsed_ms, agent_stats=stats)
@@ -290,8 +298,14 @@ class MetrasonGUI:
         else:
             self.stats_lbl.config(text=f"Last: {actor.label} played {action} ({elapsed_ms:.1f} ms)")
         self._draw()
-        if not done:
+        if not done and schedule_next_ai:
             self._maybe_trigger_ai()
+
+    def _scheduled_ai_turn(self, game_id: int) -> None:
+        self._auto_ai_job = None
+        if game_id != self._game_id:
+            return
+        self._maybe_trigger_ai()
 
     def _maybe_trigger_ai(self) -> None:
         if self.game is None or self.state is None or self.game.is_terminal(self.state):
@@ -303,24 +317,32 @@ class MetrasonGUI:
         agent = self.ai_agents[player]
         state_snap = self.state
         game_ref = self.game
+        game_id = self._game_id
 
         def worker() -> None:
             t0 = time.perf_counter()
             act = agent.select_action(game_ref, state_snap)
             ms = (time.perf_counter() - t0) * 1000.0
             st = dict(getattr(agent, "last_stats", {}))
-            self.root.after(0, lambda: self._finish_ai_move(act, ms, st))
+            self.root.after(0, lambda: self._finish_ai_move(game_id, act, ms, st))
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def _finish_ai_move(self, action: Action, elapsed_ms: float, stats: dict) -> None:
+    def _finish_ai_move(self, game_id: int, action: Action, elapsed_ms: float, stats: dict) -> None:
+        if game_id != self._game_id:
+            return
         self._busy = False
         if self.game is None or self.state is None or self.game.is_terminal(self.state):
             return
-        delay = 180 if not self.human_players else 10
-        self._apply_action(action, elapsed_ms, stats)
-        if not self.human_players and not self.game.is_terminal(self.state):
-            self._auto_ai_job = self.root.after(delay, lambda: None)
+        if not self.human_players:
+            self._apply_action(action, elapsed_ms, stats, schedule_next_ai=False)
+            if not self.game.is_terminal(self.state):
+                self._auto_ai_job = self.root.after(
+                    220,
+                    lambda gid=game_id: self._scheduled_ai_turn(gid),
+                )
+        else:
+            self._apply_action(action, elapsed_ms, stats, schedule_next_ai=True)
 
     def _draw(self) -> None:
         if self.game is None or self.state is None:
